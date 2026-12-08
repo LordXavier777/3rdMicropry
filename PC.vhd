@@ -1,7 +1,8 @@
--- MODULO: PC.vhd
--- DESCRIPCION: Contador de programa de 8 bits con incremento sincrónico,
---             carga paralela (para saltos JUMP/JZ) y reset asíncrono.
-
+--============================================================================
+-- MÓDULO: PC.vhd
+-- DESCRIPCIÓN: Contador de programa de 8 bits con incremento sincrónico,
+--              carga paralela (para saltos JUMP/JZ) y reset asíncrono.
+--============================================================================
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 USE ieee.numeric_std.ALL;
@@ -12,8 +13,8 @@ ENTITY PC IS
         rst_n   : IN  STD_LOGIC;                    -- Reset asíncrono (activo bajo)
         pc_inc  : IN  STD_LOGIC;                    -- '1' para incrementar (PC + 1)
         pc_load : IN  STD_LOGIC;                    -- '1' para cargar dirección de salto
-        data_in : IN  STD_LOGIC_VECTOR(7 DOWNTO 0); -- Direccion destino para JUMP/JZ
-        pc_out  : OUT STD_LOGIC_VECTOR(7 DOWNTO 0)  -- Direccion actual hacia la ROM
+        data_in : IN  STD_LOGIC_VECTOR(7 DOWNTO 0); -- Dirección destino para JUMP/JZ
+        pc_out  : OUT STD_LOGIC_VECTOR(7 DOWNTO 0)  -- Dirección actual hacia la ROM
     );
 END PC;
 
@@ -23,7 +24,7 @@ BEGIN
     PROCESS (clk, rst_n)
     BEGIN
         IF rst_n = '0' THEN
-            pc_reg <= (OTHERS => '0'); -- Inicia en direccion 0x00
+            pc_reg <= (OTHERS => '0'); -- Inicia en dirección 0x00
         ELSIF rising_edge(clk) THEN
             IF pc_load = '1' THEN
                 pc_reg <= UNSIGNED(data_in); -- Salto

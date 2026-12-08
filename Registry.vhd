@@ -1,6 +1,8 @@
+--============================================================================
 -- MÓDULO: Registry.vhd
 -- DESCRIPCIÓN: Archivo de 4 registros de propósito general (R0 a R3) de 8 bits.
 --              Escritura síncrona en sel_a y lectura combinacional doble.
+--============================================================================
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 USE ieee.numeric_std.ALL;
