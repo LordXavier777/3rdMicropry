@@ -20,6 +20,7 @@ ENTITY ALU IS
 END ALU;
 
 ARCHITECTURE behave OF ALU IS
+
     SIGNAL a_uns, b_uns       : UNSIGNED(7 DOWNTO 0);
     SIGNAL res_luz_u          : UNSIGNED(7 DOWNTO 0);
     SIGNAL res_vent_u         : UNSIGNED(7 DOWNTO 0);
@@ -55,7 +56,7 @@ BEGIN
                 res_vent_u <= a_uns OR b_uns;
                 IF (a_uns OR b_uns) = 0 THEN zero_int <= '1'; END IF;
 
-            WHEN "100" => -- EVAL_MODO_MANUAL: Compara sw_modo (A(2)) y saca ambos switches
+            WHEN "100" => -- EVALUA_MODO_MANUAL: Compara sw_modo (A(2)) y saca ambos switches
                 IF A(2) = '0' THEN
                     res_luz_u  <= UNSIGNED'("0000000" & A(0)); -- sw_luz  -> RAM[0]
                     res_vent_u <= UNSIGNED'("0000000" & A(1)); -- sw_vent -> RAM[1]
