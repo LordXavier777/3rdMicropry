@@ -1,6 +1,6 @@
 --============================================================================
 -- MÓDULO: PC.vhd
--- DESCRIPCIÓN: Pogram Counter de 8 bits con incremento sincrónico 
+-- DESCRIPCIÓN: Program Counter de 8 bits con incremento sincrónico 
 --               y reset asíncrono.
 --============================================================================
 LIBRARY ieee;

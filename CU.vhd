@@ -96,10 +96,11 @@ BEGIN
     -- Lógica combinacional de próximo estado y señales de control
     PROCESS (current_state, opcode, dato_dir, pc_curr, sw_sync, alu_zero, sec_flag, sec_cnt, target_secs)
     BEGIN
+	     -- Se inicializan en cero para evitar latches
         pc_inc     <= '0';
         pc_load    <= '0';
         pc_target  <= (OTHERS => '0');
-        ir_load    <= '0';
+        ir_load    <= '0';                   
         alu_op_a   <= "00000" & sw_sync;
         alu_op_b   <= "0000" & dato_dir;
         alu_sel    <= "100";

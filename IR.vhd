@@ -1,8 +1,8 @@
 --============================================================================
 -- MÓDULO: IR.vhd
 -- DESCRIPCIÓN: Registro de 8 bits con habilitación de carga (load_en).
---              Se utiliza como Instruction Register (IR) para retener la
---              instrucción actual durante los ciclos de Decode y Execute.
+--              Se utiliza para retener la instrucción actual durante el estado
+--              FETCH y el resto del ciclo.
 --============================================================================
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
@@ -18,7 +18,7 @@ ENTITY IR IS
 END IR;
 
 ARCHITECTURE behave OF IR IS
-    SIGNAL reg_data : STD_LOGIC_VECTOR(7 DOWNTO 0);
+    SIGNAL reg_data : STD_LOGIC_VECTOR(7 DOWNTO 0); -- señal para el byte de instrucciones
 BEGIN
     PROCESS (clk, rst_n)
     BEGIN
